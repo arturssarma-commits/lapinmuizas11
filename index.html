@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziemassvētki Lapiņmuižas 11</title>
+<meta name="description" content="Slepenais Santa: pievieno sevi viesu sarakstam un izgriez ratu, lai uzzinātu, kam gādāsi dāvanu.">
+<meta property="og:title" content="Ziemassvētki Lapiņmuižas 11 🎄">
+<meta property="og:description" content="Slepenais Santa: pievieno sevi viesu sarakstam un izgriez ratu. Budžets 30 €.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5bb3ad">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Open+Sans:wght@400;600;700;800&family=Pacifico&display=swap">
+<style>
+/* Layout: teal snowy sky band with a white hero card, a 3-step "how it works" row on the snow, then one big white app card. */
+:root{
+  --sky:#5bb3ad; --sky-deep:#3d8f89; --sky-ink:#1f5652;
+  --snow:#ffffff; --ground:#f6f5f2;
+  --red:#d9141b; --red-deep:#a40f14;
+  --pine:#1e6b52; --gold:#f2b84b;
+  --ink:#2a2a2a; --muted:#6a6f6e; --line:#e6e4df;
+  --head:"Mali", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  --body:"Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --script:"Pacifico", "Brush Script MT", cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.2;text-wrap:balance}
+p{margin:0}
+.inner{max-width:980px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* sky */
+.sky{position:relative;background:var(--sky);overflow:hidden;padding-bottom:70px}
+.sky::before,.sky::after{content:"";position:absolute;inset:-200px 0 0 0;pointer-events:none;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff 60%,transparent 61%),radial-gradient(2px 2px at 90px 120px,#fff 60%,transparent 61%),radial-gradient(1.5px 1.5px at 160px 60px,#fff 60%,transparent 61%),radial-gradient(2.5px 2.5px at 230px 170px,#fff 60%,transparent 61%),radial-gradient(1.5px 1.5px at 60px 190px,#fff 60%,transparent 61%);
+  background-size:260px 220px;opacity:.75;animation:snow 18s linear infinite}
+.sky::after{background-size:340px 300px;opacity:.45;animation-duration:28s}
+@keyframes snow{from{transform:translateY(0)}to{transform:translateY(220px)}}
+.ground{position:absolute;left:0;right:0;bottom:-1px;height:80px;display:block;width:100%}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{font-family:var(--script);color:var(--red);font-size:1.9rem;line-height:1;text-shadow:0 2px 0 rgba(255,255,255,.6);transform:rotate(-4deg)}
+.logo small{display:block;font-size:.95rem;color:#fff;text-shadow:none;margin-left:14px}
+.lang{display:flex;background:var(--sky-ink);border-radius:999px;padding:4px;gap:2px}
+.lang button{font:inherit;font-size:.85rem;font-weight:700;border:0;border-radius:999px;padding:6px 12px;background:transparent;color:#d8efed;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--sky-ink)}
+.heroRow{position:relative;z-index:2;display:flex;align-items:flex-end;gap:24px;padding-block:8px 0}
+.heroCard{background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(15,60,57,.18);padding:26px 26px 24px;max-width:470px;display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-width:0}
+.heroCard h1{font-size:clamp(1.7rem,5vw,2.2rem)}
+.heroCard .lede{color:var(--muted);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#eef7f6;color:var(--sky-ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.chip.red{background:#fde8e8;color:var(--red-deep)}
+.scene{flex:0 0 auto;width:250px;margin-bottom:-30px}
+@media (max-width:700px){.scene{display:none}}
+
+/* how it works */
+.how{padding-block:34px 10px;display:flex;flex-direction:column;gap:22px}
+.how h2{font-size:1.6rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:22px;left:44px;right:16%;border-top:3px dotted var(--sky);z-index:0}
+.step{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1;min-width:0}
+.step svg{width:46px;height:46px;background:var(--ground);padding:2px}
+.step h3{color:var(--red);font-size:1.15rem}
+.step p{color:var(--muted);font-size:.95rem}
+@media (max-width:700px){.steps{grid-template-columns:1fr}.steps::before{display:none}.step{flex-direction:row;flex-wrap:wrap;column-gap:12px}.step svg{flex:none}.step div{flex:1;min-width:0}}
+
+/* app card */
+.appWrap{padding-block:24px 70px}
+.app{background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.07);padding:28px;display:flex;flex-direction:column;gap:18px;max-width:720px;margin:0 auto}
+@media (max-width:500px){.app{padding:20px 16px}}
+.app h2{font-size:1.7rem}
+.app .lede{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{font:inherit;font-size:1.05rem;flex:1 1 220px;min-width:0;border:2px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink);background:#fff}
+input[type=text]:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(91,179,173,.25)}
+button,.btn{font:inherit;cursor:pointer}
+.pill{border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;padding:13px 24px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:1.02rem}
+.pill:hover{background:var(--red-deep)}
+.pill:disabled{opacity:.6;cursor:default}
+.pill.big{font-size:1.3rem;padding:18px 34px;min-height:66px;box-shadow:0 5px 0 var(--red-deep)}
+.pill.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red-deep)}
+.link{background:none;border:0;color:var(--sky-ink);font-weight:700;text-decoration:underline;padding:10px 4px;font-size:1rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{background:#fde8e8;color:var(--red-deep);font-weight:700;border-radius:10px;padding:10px 14px}
+.note{background:#eef7f6;color:var(--sky-ink);border-radius:12px;padding:12px 16px;font-weight:600;font-size:.98rem}
+.count{color:var(--muted);font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+
+.guests{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.guests li{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;font-weight:700;min-height:54px;min-width:0}
+.guests li .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.guests li .x{border:0;background:transparent;color:var(--muted);width:38px;height:38px;border-radius:50%;font-size:1.3rem;flex:none}
+.guests li .x:hover{background:#f1f0ec;color:var(--red)}
+.guests li.confirm{border-color:var(--red);background:#fff6f6;grid-column:1/-1}
+.guests li .q{font-size:.9rem;color:var(--red-deep)}
+.guests li .mini{border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.9rem;min-height:36px}
+.mini.yes{background:var(--red);color:#fff}.mini.no{background:#ecebe7;color:var(--ink)}
+.empty{color:var(--muted);font-style:italic}
+
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.who button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px 14px;font-weight:800;font-size:1.1rem;text-align:left;min-height:64px;display:flex;flex-direction:column;gap:2px;color:var(--ink);overflow-wrap:anywhere}
+.who button:hover:not(:disabled){border-color:var(--sky);background:#f3faf9}
+.who button:disabled{background:#f6f5f2;color:#a3a6a4;cursor:default}
+.who .tag{font-size:.8rem;font-weight:700;color:var(--pine)}
+
+.spinView{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.wheelWrap{position:relative;width:min(100%,420px);aspect-ratio:1;max-width:100%}
+.wheelWrap canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:36px solid var(--red);z-index:2;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.hub{position:absolute;inset:0;margin:auto;width:18%;height:18%;border-radius:50%;background:#fff;border:5px solid var(--red);display:grid;place-items:center;z-index:1;font-size:1.5rem;color:var(--gold)}
+.result{width:100%;background:var(--sky);color:#fff;border-radius:16px;padding:26px 20px;display:flex;flex-direction:column;gap:10px;text-align:center;position:relative;overflow:hidden}
+.result.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.result .lbl{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;color:#e7f6f4}
+.result .name{font-family:var(--head);font-size:clamp(2.2rem,10vw,3.2rem);line-height:1.1;overflow-wrap:anywhere;background:#fff;color:var(--red);border-radius:12px;padding:8px 14px;align-self:center;max-width:100%}
+.result .meta{font-weight:800;font-size:1.1rem}
+.result .secret{background:rgba(255,255,255,.18);border-radius:10px;padding:10px;font-weight:700}
+.result .small{font-size:.92rem;color:#e7f6f4}
+.mine{display:flex;flex-direction:column;gap:12px;align-items:flex-start;border:2px dashed var(--sky);border-radius:14px;padding:14px 16px}
+.loading{color:var(--muted);text-align:center;padding:30px 0}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:30px}
+@media (prefers-reduced-motion: reduce){.sky::before,.sky::after{animation:none}.result.pop{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <div class="inner">
+    <div class="topbar">
+      <div class="logo">Slepenais Santa</div>
+    </div>
+    <div class="heroRow">
+      <div class="heroCard">
+        <h1 id="title">Ziemassvētki Lapiņmuižas 11</h1>
+        <p class="lede" id="lede">Pievieno visus pieaugušos, kas nāks. Kad saraksts gatavs, katrs ar savu telefona numuru pieslēdzas, vienreiz izgriež ratu un uzzina, kam jāsagādā dāvana.</p>
+        <div class="chips"><span class="chip red" id="chipBudget"></span><span class="chip" id="chipDate" hidden></span><span class="chip" id="chipCount"></span></div>
+      </div>
+      <svg class="scene" viewBox="0 0 250 230" aria-hidden="true">
+        <!-- original little scene: tree with star and three presents -->
+        <polygon points="125,20 70,100 95,100 55,160 88,160 45,215 205,215 162,160 195,160 155,100 180,100" fill="#1e6b52"/>
+        <polygon points="125,20 70,100 95,100 55,160 88,160 45,215 125,215" fill="#23795d"/>
+        <rect x="113" y="210" width="24" height="18" fill="#7a4b2a"/>
+        <polygon points="125,4 130,16 143,16 133,24 137,37 125,29 113,37 117,24 107,16 120,16" fill="#f2b84b"/>
+        <circle cx="105" cy="120" r="6" fill="#d9141b"/><circle cx="150" cy="140" r="6" fill="#f2b84b"/><circle cx="92" cy="185" r="6" fill="#f2b84b"/><circle cx="160" cy="190" r="6" fill="#d9141b"/><circle cx="128" cy="78" r="5" fill="#d9141b"/>
+        <rect x="10" y="185" width="44" height="40" rx="3" fill="#d9141b"/><rect x="28" y="185" width="8" height="40" fill="#f2b84b"/><rect x="10" y="200" width="44" height="8" fill="#f2b84b"/>
+        <rect x="190" y="195" width="50" height="30" rx="3" fill="#ffffff"/><rect x="211" y="195" width="8" height="30" fill="#d9141b"/>
+        <rect x="160" y="208" width="30" height="20" rx="3" fill="#f2b84b"/><rect x="171" y="208" width="7" height="20" fill="#1e6b52"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="ground" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,10 320,60 520,38 C720,16 860,58 1060,36 C1240,18 1340,40 1440,30 L1440,80 L0,80 Z" fill="#f6f5f2"/></svg>
+</header>
+
+<style>
+.addForm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px}
+.addForm input{width:100%}
+@media (max-width:620px){.addForm{grid-template-columns:1fr}}
+input[type=tel]{font:inherit;font-size:1.05rem;min-width:0;border:2px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink);background:#fff}
+input[type=tel]:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(91,179,173,.25)}
+.loginForm{display:flex;gap:10px;flex-wrap:wrap}
+.loginForm input{flex:1 1 220px;font-size:1.3rem;letter-spacing:.04em;padding:16px 18px}
+.loginForm .pill{flex:0 0 auto;min-height:62px;font-size:1.15rem}
+.result .already{font-weight:700;background:rgba(255,255,255,.18);border-radius:10px;padding:8px}
+</style>
+
+<section class="inner how" aria-labelledby="howTitle">
+  <h2 id="howTitle">Kā tas notiek</h2>
+  <div class="steps">
+    <div class="step">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#3d8f89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="16" r="7"/><path d="M5 40c1-8 6-12 13-12s12 4 13 12"/><circle cx="36" cy="33" r="8" fill="#5bb3ad" stroke="none"/><path d="M36 29v8M32 33h8" stroke="#fff"/></svg>
+      <div><h3>Pievieno pieaugušos</h3><p>Ieraksti vārdu un telefona numuru. Visi redz kopīgo viesu sarakstu, bet numurus neredz neviens.</p></div>
+    </div>
+    <div class="step">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#3d8f89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="16"/><path d="M24 10v32M8 26h32M12.7 14.7l22.6 22.6M35.3 14.7L12.7 37.3"/><path d="M19 4h10l-5 7z" fill="#d9141b" stroke="#d9141b"/></svg>
+      <div><h3>Pieslēdzies un izgriez ratu</h3><p>Kad izloze atvērta, ievadi savu telefona numuru un izgriez ratu vienreiz. Rezultātu redzi tikai tu.</p></div>
+    </div>
+    <div class="step">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#3d8f89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="20" width="32" height="22" rx="2"/><rect x="5" y="13" width="38" height="8" rx="2"/><path d="M24 13v29"/><path d="M24 13c-3-7-12-8-11-2 1 3 7 2 11 2zM24 13c3-7 12-8 11-2-1 3-7 2-11 2z"/></svg>
+      <div><h3>Sagādā dāvanu</h3><p id="s3p">Atnes to uz ballīti un glabā noslēpumu!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="inner appWrap">
+  <div class="app" id="app" aria-live="polite">
+    <p class="loading" id="loading">Ielādē…</p>
+
+    <!-- 1. posms: viesu saraksts -->
+    <div id="listView" hidden style="display:flex;flex-direction:column;gap:16px">
+      <h2>Kas nāks uz ballīti?</h2>
+      <p class="lede">Pievieno sevi un pārējos pieaugušos no savas ģimenes. Katram savs telefona numurs. Ar to vēlāk pieslēgsies izlozei.</p>
+      <form class="addForm" id="addForm" autocomplete="off">
+        <input type="text" id="nameInput" maxlength="30" placeholder="Vārds, piem., Anna Bērziņa" aria-label="Vārds">
+        <input type="tel" id="phoneInput" inputmode="tel" maxlength="20" placeholder="Telefona nr." aria-label="Telefona numurs">
+        <button class="pill" type="submit" id="addBtn">Pievienot →</button>
+      </form>
+      <p class="err" id="listErr" hidden></p>
+      <p class="count" id="listCount"></p>
+      <ul class="guests" id="guestList"></ul>
+      <p class="empty" id="listEmpty" hidden>Vēl nav neviena vārda. Esi pirmais!</p>
+      <p class="note">🔒 Telefona numurus neviens neredz. Kad visi būs sarakstā, organizators atvērs izlozi, un tad šeit varēs griezt ratu.</p>
+    </div>
+
+    <!-- 2. posms: izloze -->
+    <div id="drawView" hidden style="display:flex;flex-direction:column;gap:16px">
+      <div id="loginStage" style="display:flex;flex-direction:column;gap:14px">
+        <h2>Laipni lūdzam Slepenajā Santā!</h2>
+        <p class="lede">Ievadi savu telefona numuru, ko norādīji viesu sarakstā.</p>
+        <form class="loginForm" id="loginForm" autocomplete="off">
+          <input type="tel" id="loginPhone" inputmode="tel" maxlength="20" placeholder="Piem., 26123456" aria-label="Tavs telefona numurs">
+          <button class="pill" type="submit" id="loginBtn">Turpināt →</button>
+        </form>
+        <p class="err" id="loginErr" hidden></p>
+        <p class="count" id="spunCount"></p>
+        <p class="note" id="allDone" hidden>Visi ir izgriezuši ratu! 🎄 Tiekamies ballītē.</p>
+      </div>
+      <div class="spinView" id="spinStage" hidden>
+        <h2 id="hiTitle"></h2>
+        <p class="lede" id="spinLede">Nospied lielo sarkano pogu. Rats parādīs, kam tu gādāsi dāvanu. Griezt var tikai vienreiz.</p>
+        <div class="wheelWrap" id="wheelWrap"><div class="pointer"></div><canvas id="wheel" aria-hidden="true"></canvas><div class="hub" aria-hidden="true">★</div></div>
+        <p class="err" id="spinErr" hidden></p>
+        <button class="pill big" type="button" id="spinBtn">Griezt ratu</button>
+        <button class="link" type="button" id="backBtn"></button>
+        <div class="result" id="result" hidden role="status">
+          <p class="already" id="rAlready" hidden>Tu jau esi izgriezis ratu.</p>
+          <p class="lbl">Tu gādā dāvanu šim cilvēkam</p>
+          <p class="name" id="rName"></p>
+          <p class="meta" id="rMeta"></p>
+          <p class="secret">🤫 Tas ir noslēpums! Nevienam nestāsti.</p>
+          <p class="small">Ja aizmirsti, atver šo lapu un ievadi savu numuru vēlreiz.</p>
+        </div>
+        <button class="pill" type="button" id="doneBtn" hidden>Gatavs</button>
+      </div>
+    </div>
+  </div>
+</section>
+<p class="footer">🎄</p>
+
+<script>
+/* ================= teksti ================= */
+const L = {
+  budget: b => `Budžets ${b} €`,
+  date: d => `Ballīte: ${d}`,
+  guests: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "viesis" : "viesi"}`,
+  s3p: b => `Līdz ${b} €. Atnes to uz ballīti un glabā noslēpumu!`,
+  removeQ: "Dzēst?", yes: "Jā", no: "Nē",
+  errName: "Ieraksti vārdu.",
+  errDup: "Šis vārds jau ir sarakstā. Pievieno uzvārdu, lai cilvēkus atšķirtu.",
+  errPhone: "Ieraksti pareizu telefona numuru (vismaz 8 cipari).",
+  errDupPhone: "Šis telefona numurs jau ir sarakstā.",
+  errLocked: "Saraksts ir slēgts, jo izloze jau ir sākusies.",
+  errNet: "Kaut kas nogāja greizi. Pārbaudi internetu un mēģini vēlreiz.",
+  errNotFound: "Šāds numurs nav sarakstā. Pārbaudi numuru vai jautā organizatoram.",
+  errClosed: "Izloze vēl nav atvērta.",
+  errAlready: "Tu jau esi izgriezis ratu. Ievadi numuru vēlreiz, lai redzētu rezultātu.",
+  spunCount: (a, b) => `${a} no ${b} jau izgriezuši ratu`,
+  hi: n => `Sveiki, ${n}!`,
+  back: n => `Es neesmu ${n}, atpakaļ`,
+  spin: "Griezt ratu", spinning: "Griežas…"
+};
+
+/* ================= serveris: Google Apps Script vai lokālais testa variants ================= */
+const live = typeof google !== "undefined" && google.script && google.script.run;
+const digits8 = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); return d.length >= 8 ? d.slice(-8) : ""; };
+const mock = (() => {
+  const db = { open: false, budget: "30", date: "24.12. 18:00",
+    guests: [{ name: "Vecmāmiņa Anna", phone: "26000001" }, { name: "Jānis", phone: "26000002" }, { name: "Līga", phone: "+371 26000003" }, { name: "Mārtiņš", phone: "26000004" }], pairs: [] };
+  const st = () => ({ open: db.open, budget: db.budget, date: db.date, guests: db.guests.map(g => g.name), spun: db.pairs.map(p => p.giver) });
+  const who = phone => { const k = digits8(phone); const g = k && db.guests.find(x => digits8(x.phone) === k); return g ? g.name : null; };
+  const api = {
+    getState: () => st(),
+    addGuest: (n, phone) => {
+      if (db.open) throw new Error("LIST_LOCKED");
+      n = String(n || "").replace(/\s+/g, " ").trim().slice(0, 30); if (!n) throw new Error("EMPTY");
+      if (!digits8(phone)) throw new Error("BAD_PHONE");
+      if (db.guests.some(g => g.name.toLowerCase() === n.toLowerCase())) throw new Error("DUPLICATE");
+      if (who(phone)) throw new Error("DUP_PHONE");
+      db.guests.push({ name: n, phone: String(phone).trim() }); return st();
+    },
+    removeGuest: n => { if (db.open) throw new Error("LIST_LOCKED"); db.guests = db.guests.filter(g => g.name !== n); return st(); },
+    login: phone => {
+      if (!db.open) throw new Error("NOT_OPEN");
+      const name = who(phone); if (!name) throw new Error("NOT_FOUND");
+      const p = db.pairs.find(x => x.giver === name);
+      return { name, recipient: p ? p.recipient : null, state: st() };
+    },
+    spin: phone => {
+      if (!db.open) throw new Error("NOT_OPEN");
+      const name = who(phone); if (!name) throw new Error("NOT_FOUND");
+      if (db.pairs.some(p => p.giver === name)) throw new Error("ALREADY");
+      const all = db.guests.map(g => g.name);
+      const givers = all.filter(g => !db.pairs.some(p => p.giver === g));
+      const free = all.filter(g => !db.pairs.some(p => p.recipient === g));
+      const rest = givers.filter(g => g !== name);
+      const opts = free.filter(r => { if (r === name) return false; const rf = free.filter(x => x !== r); return !(rest.length === 1 && rf.length === 1 && rest[0] === rf[0]); });
+      if (!opts.length) throw new Error("NO_OPTIONS");
+      const recipient = opts[Math.floor(Math.random() * opts.length)];
+      db.pairs.push({ giver: name, recipient });
+      return { recipient, state: st() };
+    }
+  };
+  window.__mock = db; // tikai lokālai testēšanai
+  return api;
+})();
+// Hosted outside Google (GitHub Pages): talk to the Google script's JSON API.
+const API = "https://script.google.com/macros/s/AKfycbyj_HQR8eu95aUqkxzjJmMBp6tNH8iS-WJ1T76MkJ3EYdOve-agBp3yxzhj3Ll1HHNQ0w/exec";
+const useApi = !live && location.protocol !== "file:";
+const ARGS = { getState: [], addGuest: ["name", "phone"], removeGuest: ["name"], login: ["phone"], spin: ["phone"] };
+async function api(fn, args){
+  const body = { action: fn };
+  ARGS[fn].forEach((k, i) => body[k] = args[i]);
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt++) { // one retry for a flaky phone connection
+    try {
+      // text/plain keeps this a "simple" request, so no CORS preflight to Google
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!j.ok) throw Object.assign(new Error(j.error), { fromServer: true });
+      return j.data;
+    } catch (e) {
+      if (e.fromServer) throw e;
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}
+function call(fn, ...args){
+  if (useApi) return api(fn, args);
+  return new Promise((resolve, reject) => {
+    if (live) google.script.run.withSuccessHandler(resolve).withFailureHandler(e => reject(e))[fn](...args);
+    else setTimeout(() => { try { resolve(mock[fn](...args)); } catch (e) { reject(e); } }, 350);
+  });
+}
+const code = e => String((e && e.message) || e || "");
+
+/* ================= stāvoklis ================= */
+const $ = id => document.getElementById(id);
+let S = null;           // servera stāvoklis
+let me = null;          // {name, phone} pēc pieslēgšanās
+let confirmRemove = null;
+let busy = false;
+
+/* ================= attēlošana ================= */
+function render(){
+  $("loading").hidden = !!S;
+  if (!S) return;
+  $("chipBudget").textContent = L.budget(S.budget);
+  $("chipDate").hidden = !S.date; $("chipDate").textContent = S.date ? L.date(S.date) : "";
+  $("chipCount").textContent = L.guests(S.guests.length);
+  $("s3p").textContent = L.s3p(S.budget);
+  $("listView").hidden = S.open;
+  $("drawView").hidden = !S.open;
+  if (!S.open) renderList(); else if (!me) renderLogin();
+}
+
+function renderList(){
+  const ul = $("guestList"); ul.replaceChildren();
+  S.guests.forEach(name => {
+    const li = document.createElement("li");
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = name; li.append(nm);
+    if (confirmRemove === name) {
+      li.classList.add("confirm");
+      const q = document.createElement("span"); q.className = "q"; q.textContent = L.removeQ;
+      const y = document.createElement("button"); y.type = "button"; y.className = "mini yes"; y.textContent = L.yes; y.onclick = () => doRemove(name);
+      const n = document.createElement("button"); n.type = "button"; n.className = "mini no"; n.textContent = L.no; n.onclick = () => { confirmRemove = null; renderList(); };
+      li.append(q, y, n);
+    } else {
+      const b = document.createElement("button"); b.type = "button"; b.className = "x"; b.textContent = "×";
+      b.setAttribute("aria-label", "Dzēst " + name);
+      b.onclick = () => { confirmRemove = name; renderList(); };
+      li.append(b);
+    }
+    ul.append(li);
+  });
+  $("listEmpty").hidden = S.guests.length > 0;
+  $("listCount").hidden = S.guests.length === 0; $("listCount").textContent = L.guests(S.guests.length);
+}
+
+function renderLogin(){
+  $("loginStage").hidden = false; $("spinStage").hidden = true;
+  $("spunCount").textContent = L.spunCount(S.spun.length, S.guests.length);
+  $("allDone").hidden = !(S.guests.length && S.spun.length === S.guests.length);
+}
+
+/* ================= darbības ================= */
+async function refresh(){
+  try { S = await call("getState"); render(); }
+  catch (e) { if (!S) $("loading").textContent = L.errNet; }
+}
+
+$("addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const name = $("nameInput").value.trim(), phone = $("phoneInput").value.trim();
+  const err = $("listErr"); err.hidden = true;
+  if (!name) { err.textContent = L.errName; err.hidden = false; $("nameInput").focus(); return; }
+  if (!digits8(phone)) { err.textContent = L.errPhone; err.hidden = false; $("phoneInput").focus(); return; }
+  busy = true; $("addBtn").disabled = true;
+  try { S = await call("addGuest", name, phone); $("nameInput").value = ""; $("phoneInput").value = ""; render(); $("nameInput").focus(); }
+  catch (x) {
+    const c = code(x);
+    err.textContent = c.includes("DUP_PHONE") ? L.errDupPhone : c.includes("DUPLICATE") ? L.errDup : c.includes("BAD_PHONE") ? L.errPhone : c.includes("LIST_LOCKED") ? L.errLocked : L.errNet;
+    err.hidden = false;
+    if (c.includes("LIST_LOCKED")) refresh();
+  } finally { busy = false; $("addBtn").disabled = false; }
+});
+
+async function doRemove(name){
+  confirmRemove = null;
+  try { S = await call("removeGuest", name); render(); }
+  catch (x) { $("listErr").textContent = code(x).includes("LIST_LOCKED") ? L.errLocked : L.errNet; $("listErr").hidden = false; refresh(); }
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const phone = $("loginPhone").value.trim(); const err = $("loginErr"); err.hidden = true;
+  if (!digits8(phone)) { err.textContent = L.errPhone; err.hidden = false; return; }
+  busy = true; $("loginBtn").disabled = true;
+  try {
+    const r = await call("login", phone);
+    S = r.state; me = { name: r.name, phone };
+    openSpin(r.recipient);
+  } catch (x) {
+    const c = code(x);
+    err.textContent = c.includes("NOT_FOUND") ? L.errNotFound : c.includes("NOT_OPEN") ? L.errClosed : L.errNet;
+    err.hidden = false;
+    if (c.includes("NOT_OPEN")) refresh();
+  } finally { busy = false; $("loginBtn").disabled = false; }
+});
+
+/* ================= rats ================= */
+const COLORS = [["#d9141b", "#fff"], ["#5bb3ad", "#fff"], ["#f2b84b", "#2a2a2a"], ["#1e6b52", "#fff"]];
+let wheelNames = [], rotation = 0, raf = 0;
+
+function drawWheel(){
+  const c = $("wheel"); const size = c.clientWidth; if (!size) return;
+  const dpr = window.devicePixelRatio || 1;
+  if (c.width !== Math.round(size * dpr)) { c.width = Math.round(size * dpr); c.height = Math.round(size * dpr); }
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = size / 2, n = wheelNames.length, seg = Math.PI * 2 / n;
+  ctx.clearRect(0, 0, size, size);
+  ctx.beginPath(); ctx.arc(r, r, r - 2, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
+  ctx.save(); ctx.translate(r, r); ctx.rotate(rotation * Math.PI / 180);
+  for (let i = 0; i < n; i++) {
+    let ci = i % COLORS.length; if (i === n - 1 && n > 1 && ci === 0) ci = 2;
+    const a0 = -Math.PI / 2 + i * seg;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r - 10, a0, a0 + seg); ctx.closePath();
+    ctx.fillStyle = COLORS[ci][0]; ctx.fill(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.save(); ctx.rotate(a0 + seg / 2); ctx.fillStyle = COLORS[ci][1];
+    const fs = Math.max(12, Math.min(22, size / (n > 8 ? 24 : 18)));
+    ctx.font = `700 ${fs}px Mali, "Trebuchet MS", sans-serif`; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    let label = wheelNames[i]; if (label.length > 14) label = label.slice(0, 13) + "…";
+    ctx.fillText(label, r - 26, 0); ctx.restore();
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(r, r, r - 5, 0, Math.PI * 2); ctx.lineWidth = 8; ctx.strokeStyle = "#d9141b"; ctx.stroke();
+  for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; ctx.beginPath(); ctx.arc(r + Math.cos(a) * (r - 5), r + Math.sin(a) * (r - 5), 2.2, 0, Math.PI * 2); ctx.fillStyle = i % 2 ? "#f2b84b" : "#fff"; ctx.fill(); }
+}
+
+function showResult(recipient, already){
+  $("rName").textContent = recipient;
+  $("rMeta").textContent = L.budget(S.budget) + (S.date ? " · " + L.date(S.date) : "");
+  $("rAlready").hidden = !already;
+  const card = $("result"); card.hidden = false; card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+  $("doneBtn").hidden = false;
+}
+
+function openSpin(recipient){
+  $("loginStage").hidden = true; $("spinStage").hidden = false;
+  $("hiTitle").textContent = L.hi(me.name);
+  $("spinErr").hidden = true; $("result").hidden = true; $("doneBtn").hidden = true;
+  if (recipient) {
+    // jau izgriezts: parāda rezultātu bez rata
+    $("spinLede").hidden = true; $("wheelWrap").hidden = true; $("spinBtn").hidden = true; $("backBtn").hidden = true;
+    showResult(recipient, true);
+  } else {
+    $("spinLede").hidden = false; $("wheelWrap").hidden = false;
+    $("spinBtn").hidden = false; $("spinBtn").disabled = false; $("spinBtn").textContent = L.spin;
+    $("backBtn").hidden = false; $("backBtn").textContent = L.back(me.name);
+    wheelNames = S.guests.filter(g => g !== me.name);
+    for (let i = wheelNames.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wheelNames[i], wheelNames[j]] = [wheelNames[j], wheelNames[i]]; }
+    rotation = 0; drawWheel();
+  }
+  $("spinStage").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function logout(){
+  me = null; $("loginPhone").value = ""; $("loginErr").hidden = true;
+  $("result").hidden = true; refresh(); render();
+}
+$("backBtn").onclick = logout;
+$("doneBtn").onclick = () => { logout(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+$("spinBtn").onclick = async () => {
+  if ($("spinBtn").disabled || !me) return;
+  $("spinBtn").disabled = true; $("spinBtn").textContent = L.spinning; $("backBtn").hidden = true; $("spinErr").hidden = true;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const speed = 0.72; // grādi milisekundē, kamēr gaida serveri
+  let last = performance.now(), waiting = true;
+  if (!reduce) {
+    const free = now => { rotation += (now - last) * speed; last = now; drawWheel(); if (waiting) raf = requestAnimationFrame(free); };
+    raf = requestAnimationFrame(free);
+  }
+  let res;
+  try { res = await call("spin", me.phone); }
+  catch (x) {
+    waiting = false; cancelAnimationFrame(raf);
+    const c = code(x);
+    $("spinErr").textContent = c.includes("ALREADY") ? L.errAlready : c.includes("NOT_OPEN") ? L.errClosed : L.errNet;
+    $("spinErr").hidden = false;
+    $("spinBtn").hidden = c.includes("ALREADY"); $("spinBtn").disabled = false; $("spinBtn").textContent = L.spin;
+    $("backBtn").hidden = false; $("backBtn").textContent = "← Atpakaļ";
+    return;
+  }
+  waiting = false; cancelAnimationFrame(raf);
+  S = res.state;
+  const idx = wheelNames.indexOf(res.recipient);
+  const seg = 360 / wheelNames.length;
+  const jitter = (Math.random() - 0.5) * seg * 0.6;
+  const landing = ((360 - (idx + 0.5) * seg + jitter) % 360 + 360) % 360;
+  const start = rotation, minEnd = start + 1080;
+  const end = minEnd + ((landing - (minEnd % 360)) % 360 + 360) % 360;
+  const dur = 3 * (end - start) / speed; // ease-out-cubic sākas ar brīvās griešanās ātrumu
+  const t0 = performance.now();
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const finish = () => {
+    rotation = end % 360; drawWheel();
+    $("spinBtn").hidden = true;
+    showResult(res.recipient, false);
+    $("result").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  };
+  if (reduce) return finish();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    rotation = start + (end - start) * ease(p); drawWheel();
+    if (p < 1) raf = requestAnimationFrame(step); else finish();
+  };
+  raf = requestAnimationFrame(step);
+};
+
+window.addEventListener("resize", () => { if (me) drawWheel(); });
+if (document.fonts) document.fonts.ready.then(() => { if (me) drawWheel(); });
+
+/* ================= sākums ================= */
+refresh();
+// saraksts atjaunojas, kamēr cilvēki pievieno vārdus
+setInterval(() => { if (!busy && !me && document.visibilityState === "visible") refresh(); }, 15000);
+</script>
+</body>
+</html>
